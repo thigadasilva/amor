@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Você</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <h2 class="preloader-text">Carregando o Amor...</h2>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="app-container hidden" id="main-content">
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <div class="image-wrapper">
+                <img src="hero.webp" alt="Casal" class="couple-img">
+            </div>
+            <div class="hero-text-wrapper">
+                <h1 class="hero-title">Meu amor por você não conhece limites</h1>
+                <p class="hero-subtitle">E essa é uma das minhas formas de demonstrar.</p>
+            </div>
+        </header>
+
+        <!-- Buttons Section -->
+        <main class="buttons-section">
+            <button id="btn-senha" class="action-btn">Qual é a senha?</button>
+            <button id="btn-lembra" class="action-btn">Joguinho do Amor</button>
+            <button id="btn-coisas" class="action-btn">Coisas que eu amo em você</button>
+            <button id="btn-adivinhar" class="action-btn">Te amo</button>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Cada centímetro desse site foi feito pra você!</p>
+        </footer>
+    <!-- PIN Modal -->
+    <div id="pin-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <div class="pin-header">
+                <h2>Qual é a nossa senha?</h2>
+                <p>Pista: É uma data muito importante</p>
+            </div>
+            <div class="pin-display">
+                <input type="text" id="pin-input" readonly placeholder="********">
+            </div>
+            <div class="pin-keyboard">
+                <button class="key">1</button>
+                <button class="key">2</button>
+                <button class="key">3</button>
+                <button class="key">4</button>
+                <button class="key">5</button>
+                <button class="key">6</button>
+                <button class="key">7</button>
+                <button class="key">8</button>
+                <button class="key">9</button>
+                <button class="key clear">C</button>
+                <button class="key">0</button>
+                <button id="pin-submit" class="key submit">✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Reveal Modal -->
+    <div id="success-modal" class="modal-overlay hidden">
+        <div class="modal-content reveal-content">
+            <button id="close-success" class="close-btn">&times;</button>
+            <div class="reveal-inner">
+                <div class="reveal-image-container">
+                    <img src="tom-holland-e-zendaya.webp" alt="Memória" class="reveal-img">
+                </div>
+                <h2 class="reveal-title">O dia que nos conhecemos</h2>
+                <div class="reveal-text">
+                    <p>No meio de um dia comum, sem nada de especial acontecendo, você apareceu.</p>
+                    <p>Não foi nada planejado, nem parecia importante naquele momento… mas tinha algo diferente. Um detalhe pequeno, um olhar, uma sensação difícil de explicar — como se, de alguma forma, aquilo já estivesse destinado a acontecer.</p>
+                    <p>A gente começou simples, sem grandes expectativas. Uma conversa aqui, outra ali… e quando percebi, já estava esperando por cada momento com você.</p>
+                    <p>Eu não sabia naquele dia, mas ali começava uma das partes mais importantes da minha vida.</p>
+                    <p>E, sinceramente… eu faria tudo exatamente igual só pra te encontrar de novo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Game Modal -->
+    <div id="memory-modal" class="modal-overlay hidden">
+        <div class="modal-content memory-game-container">
+            <button id="close-memory" class="close-btn">&times;</button>
+            <div class="memory-header">
+                <h2>Consegue se lembrar dos nossos momentos?</h2>
+            </div>
+            <div id="memory-grid" class="memory-grid">
+                <!-- Cards will be generated by JS -->
+            </div>
+            <div id="memory-completion" class="memory-completion-msg hidden">
+                <h3>Você conseguiu!</h3>
+                <p>Cada momento desses eu levo gravado no meu coração, e faria tudo de novo, tudo exatamente igual. Recomeçaria essa vida do zero apenas pra ter o prazer de te conhecer de novo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Things I Love Modal -->
+    <div id="love-modal" class="modal-overlay hidden">
+        <div class="modal-content love-modal-container">
+            <button id="close-love" class="close-btn">&times;</button>
+            <div class="love-header">
+                <h2>Essas são as coisas que eu amo em você...</h2>
+            </div>
+            <div id="love-list" class="love-list">
+                <!-- Cards will appear here -->
+            </div>
+            <div class="love-footer">
+                <button id="show-phrase-btn" class="action-btn">Mostrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Te Amo Modal -->
+    <div id="final-modal" class="modal-overlay hidden">
+        <div class="modal-content final-modal-container">
+            <button id="close-final" class="close-btn">&times;</button>
+            <div class="final-text">
+                <p>Eu já tentei encontrar as palavras certas pra explicar o que você significa pra mim… mas a verdade é que nenhuma delas parece suficiente.</p>
+                <p>Porque o que eu sinto por você não é simples, não cabe em frases bonitas ou declarações ensaiadas. É algo mais silencioso, mais profundo… algo que eu percebo nos pequenos momentos — no jeito que você me olha, na calma que você me traz, na forma como tudo parece fazer sentido quando você está por perto.</p>
+                <p>Você não entrou na minha vida fazendo barulho. Foi aos poucos… de um jeito leve, quase despercebido. Mas quando eu percebi, você já era tudo.</p>
+                <p>E o mais incrível é que, mesmo com tudo o que você é, com tudo o que você representa, você continua sendo real. Continua sendo você. E é isso que mais me encanta.</p>
+                <p>Eu admiro sua força, sua forma de ver o mundo, sua maneira de se manter firme sem perder a suavidade. Mas acima de tudo… eu amo quem você é quando ninguém está olhando.</p>
+                <p>Se existe algo que eu tenho certeza hoje, é que não importa onde a vida me leve… ter você ao meu lado já faz tudo valer a pena.</p>
+                <p>E se eu pudesse escolher mil vezes… em todas elas, seria você.</p>
+            </div>
+            <div class="stack-container">
+                <div id="photo-stack" class="photo-stack">
+                    <img src="hero.webp" class="stack-img">
+                    <img src="download (1).jpg" class="stack-img">
+                    <img src="download (3).jpg" class="stack-img">
+                    <img src="download (6).jpg" class="stack-img">
+                    <img src="tom-holland-e-zendaya.webp" class="stack-img">
+                </div>
+            </div>
+            <p id="stack-hint" class="stack-hint">Toque na foto para ver a próxima ❤️</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
